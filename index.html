@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FightCode | Violence With Purpose</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --panel-2: #171717;
+      --line: rgba(255,255,255,.12);
+      --muted: rgba(255,255,255,.66);
+      --soft: rgba(255,255,255,.44);
+      --red: #dc2626;
+      --red-2: #f04444;
+      --silver: #d5d5d5;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: white;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, rgba(220,38,38,.16), transparent 34%),
+        linear-gradient(245deg, rgba(255,255,255,.07), transparent 38%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.025), rgba(255,255,255,.025) 1px, transparent 1px, transparent 96px);
+      z-index: -1;
+    }
+    a, button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
+
+    .shell { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5,5,5,.82);
+      backdrop-filter: blur(18px);
+    }
+    .header-row {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+    }
+    .mark {
+      width: 142px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      font-weight: 950;
+      letter-spacing: -.06em;
+      overflow: hidden;
+      padding: 0;
+    }
+    .mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-name { font-weight: 950; letter-spacing: .22em; }
+    .brand-kicker { color: var(--red-2); font-size: 12px; text-transform: uppercase; letter-spacing: .24em; }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .nav button:hover, .nav button.active { color: var(--red-2); }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.05);
+      padding: 3px;
+    }
+    .lang-switch button {
+      min-width: 38px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .lang-switch button.active {
+      background: var(--red);
+      color: white;
+    }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 12px 18px;
+      font-weight: 800;
+      color: white;
+      background: var(--red);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); background: #b91c1c; }
+    .btn.secondary { background: rgba(255,255,255,.06); border-color: var(--line); }
+    .btn.secondary:hover { background: rgba(255,255,255,.1); }
+    .btn.light { background: white; color: #050505; }
+    .btn.light:hover { background: var(--silver); }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--red-2); padding-inline: 4px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 72px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(220,38,38,.32);
+      background: rgba(220,38,38,.11);
+      color: #fecaca;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      margin-bottom: 26px;
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: .86;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-weight: 950;
+    }
+    .red { color: var(--red-2); }
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+      max-width: 680px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .photo-frame {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #0a0a0a;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.48);
+      border-radius: 8px;
+    }
+    .photo-frame.hero-photo { aspect-ratio: 4 / 5; }
+    .photo-frame img, .photo-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(0,0,0,.78));
+      pointer-events: none;
+    }
+    .photo-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 2;
+    }
+    .photo-caption strong {
+      display: block;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: .94;
+      text-transform: uppercase;
+      font-weight: 950;
+    }
+    .photo-caption span { color: rgba(255,255,255,.68); }
+
+    .band { border-block: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .section { padding: 78px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+    .section-kicker {
+      color: var(--red-2);
+      text-transform: uppercase;
+      letter-spacing: .32em;
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      margin-bottom: 0;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: .95;
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+    .section-desc { max-width: 720px; margin: 16px 0 0; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(16,16,16,.86);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pad { padding: 24px; }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(220,38,38,.16);
+      color: var(--red-2);
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 23px; line-height: 1.08; margin-bottom: 10px; font-weight: 950; }
+    .card p { color: var(--muted); margin-bottom: 0; }
+    .product-art {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(155deg, rgba(255,255,255,.1), transparent 26%),
+        linear-gradient(25deg, #050505, #181818);
+      padding: 24px;
+    }
+    .mockup {
+      width: min(82%, 250px);
+      aspect-ratio: 3 / 3.5;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(180deg, #191919, #050505);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 0 70px rgba(255,255,255,.04), 0 24px 55px rgba(0,0,0,.42);
+      clip-path: polygon(21% 0, 37% 0, 43% 8%, 57% 8%, 63% 0, 79% 0, 93% 14%, 80% 30%, 80% 100%, 20% 100%, 20% 30%, 7% 14%);
+    }
+    .mockup.cap { aspect-ratio: 2 / 1; border-radius: 100px 100px 18px 18px; clip-path: none; }
+    .mockup.shorts { aspect-ratio: 3 / 2.25; clip-path: polygon(15% 0, 85% 0, 90% 100%, 58% 100%, 50% 38%, 42% 100%, 10% 100%); }
+    .mockup-mark { text-align: center; }
+    .mockup-mark b { display: block; font-size: 46px; letter-spacing: -.08em; }
+    .mockup-mark span { color: var(--red-2); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+    .mockup-logo {
+      width: 172px;
+      height: 96px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.55));
+    }
+    .product-body { padding: 22px; }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      display: inline-flex;
+      border-radius: 8px;
+      background: rgba(220,38,38,.15);
+      color: #fca5a5;
+      padding: 6px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 900;
+    }
+    .price { font-weight: 950; font-size: 19px; }
+    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .shop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: start;
+      margin-top: 42px;
+    }
+    .product-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .sticky { position: sticky; top: 100px; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .size {
+      border: 1px solid var(--line);
+      color: rgba(255,255,255,.75);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+    .stat-label { color: var(--soft); text-transform: uppercase; letter-spacing: .18em; font-size: 12px; }
+    .stat-value { margin-top: 8px; font-size: 22px; font-weight: 950; }
+    .mission {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 26px;
+      align-items: stretch;
+      border-color: rgba(220,38,38,.32);
+      background: rgba(220,38,38,.11);
+    }
+    .mission-code {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(0,0,0,.36);
+      padding: 24px;
+    }
+    .code-list { margin: 18px 0 0; padding-left: 18px; color: var(--muted); }
+    .code-list li { margin: 10px 0; }
+    .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .media-thumb { aspect-ratio: 16 / 11; background: #111; position: relative; overflow: hidden; }
+    .media-thumb::after {
+      content: "▶";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 34px;
+      background: rgba(0,0,0,.28);
+      text-shadow: 0 2px 20px rgba(0,0,0,.7);
+    }
+    .media-thumb img, .media-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #050505;
+      color: white;
+      border-radius: 8px;
+      padding: 13px 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red-2); }
+    textarea { min-height: 128px; resize: vertical; }
+    .span-2 { grid-column: 1 / -1; }
+    .notice {
+      min-height: 22px;
+      margin-top: 14px;
+      color: #fca5a5;
+      font-weight: 750;
+    }
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0;
+      color: var(--soft);
+    }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+
+    @media (max-width: 980px) {
+      .hero, .shop-layout, .mission { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .grid-3, .stats, .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header .nav, .header .shop-cta { display: none; }
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255,255,255,.04);
+        color: white;
+      }
+      .mobile-menu.open {
+        display: grid;
+        gap: 8px;
+        padding: 0 16px 16px;
+      }
+      .mobile-menu button {
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.05);
+        color: white;
+        border-radius: 8px;
+        padding: 13px 14px;
+        text-align: left;
+      }
+      .mobile-menu button.active { background: var(--red); border-color: var(--red); }
+    }
+
+    @media (max-width: 660px) {
+      .shell { width: min(100% - 24px, var(--max)); }
+      .hero { padding: 34px 0 54px; min-height: auto; }
+      .hero h1 { font-size: clamp(48px, 17vw, 72px); }
+      .actions, .section-head, .footer-row { align-items: stretch; flex-direction: column; }
+      .actions .btn, .section-head .btn { width: 100%; }
+      .grid-3, .grid-2, .product-list, .stats, .media-grid, .form-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      .brand-name { letter-spacing: .16em; font-size: 15px; }
+      .brand-kicker { font-size: 10px; }
+      .section { padding: 58px 0; }
+      .pad { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-row">
+      <button class="brand" data-go="home" aria-label="FightCode home">
+        <span class="mark"><img src="Instagram_feed/logo-landscape.jpg" alt="" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">FIGHTCODE</span><br>
+          <span class="brand-kicker">Violence with Purpose</span>
+        </span>
+      </button>
+      <nav class="nav" aria-label="Primary navigation"></nav>
+      <div class="header-tools">
+        <div class="lang-switch" aria-label="Language selector">
+          <button class="active" data-lang="en">EN</button>
+          <button data-lang="bg">BG</button>
+        </div>
+        <div class="shop-cta"><button class="btn" data-go="shop" data-i18n="shopNow">Shop Now</button></div>
+      </div>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile-menu" aria-label="Mobile navigation"></div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="shell hero">
+        <div>
+          <div class="eyebrow" data-i18n="homeEyebrow">🔥 Bulgarian professional boxing brand</div>
+          <h1 data-i18n-html="homeTitle">Violence <br><span class="red">With</span> Purpose</h1>
+          <p class="lead" data-i18n="homeLead">FightCode is the brand and movement built around Nikolay Dishkov, turning aggression into discipline, self-defence into confidence, and street violence into controlled training inside the gym.</p>
+          <div class="actions">
+            <button class="btn" data-go="shop" data-i18n="shopDrop">Shop the Drop 🛍</button>
+            <button class="btn secondary" data-go="nikolay" data-i18n="storyCta">Nikolay's Story ▶</button>
+          </div>
+        </div>
+        <figure class="photo-frame hero-photo">
+          <img src="Instagram_feed/just_dishkov/just_dishkov_1753725513_3686839284232553312_5055107208.jpg" alt="Nikolay Dishkov boxing portrait">
+          <figcaption class="photo-caption">
+            <strong data-i18n="streetToGym">Street to Gym</strong>
+            <span data-i18n="heroCaption">Nikolay Dishkov · FightCode</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="band section">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker" data-i18n="merch">Merch</div>
+              <h2 class="section-title" data-i18n="wearCode">Wear the Code</h2>
+              <p class="section-desc" data-i18n="wearDesc">Clothing for fighters, athletes, and people who believe strength should be controlled. First collection: black, silver, red, clean and aggressive.</p>
+            </div>
+            <button class="btn secondary" data-go="shop" data-i18n="viewShop">View Full Shop →</button>
+          </div>
+          <div class="grid-3 featured-products"></div>
+        </div>
+      </div>
+
+      <div class="shell section">
+        <div class="grid-3">
+          <article class="card pad">
+            <div class="icon-box">🛡</div>
+            <h3 data-i18n="boxerTitle">Professional Boxer</h3>
+            <p data-i18n="boxerDesc">Build Nikolay's personal brand, fight profile and sponsor presence around real training and fight media.</p>
+          </article>
+          <article class="card pad">
+            <div class="icon-box">🛍</div>
+            <h3 data-i18n="merchBrandTitle">Merch Brand</h3>
+            <p data-i18n="merchBrandDesc">Sell FightCode clothes and limited drops with a visual identity made for gym and streetwear audiences.</p>
+          </article>
+          <article class="card pad">
+            <div class="icon-box">👥</div>
+            <h3 data-i18n="communityTitle">Community Mission</h3>
+            <p data-i18n="communityDesc">Turn anger into discipline through boxing, mentoring, sessions, events and future youth programmes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page shell section" id="page-shop">
+      <div class="section-kicker" data-i18n="shopKicker">Shop</div>
+      <h1 class="section-title" data-i18n="shopTitle">FightCode Merch</h1>
+      <p class="section-desc" data-i18n="shopDesc">The first clothing collection for training, sparring days and daily wear.</p>
+      <div class="filters"></div>
+      <div class="shop-layout">
+        <div class="product-list"></div>
+        <aside class="card pad sticky product-preview"></aside>
+      </div>
+    </section>
+
+    <section class="page shell section" id="page-nikolay">
+      <div class="hero" style="min-height:auto;padding-top:0">
+        <div>
+          <div class="section-kicker" data-i18n="fighterKicker">The Fighter</div>
+          <h1 class="section-title" data-i18n="nikolayName">Nikolay Dishkov</h1>
+          <p class="section-desc" data-i18n="nikolayDesc">Professional Bulgarian boxer and the face of FightCode.</p>
+          <p class="lead" style="margin-top:24px" data-i18n="nikolayStory1">Before professional boxing, Nikolay trained as a goalkeeper. Boxing began as self-defence after a school conflict, but it became a path of discipline, respect, and purpose.</p>
+          <p style="color:var(--muted)" data-i18n="nikolayStory2">The message is simple: violence without control destroys. Violence with purpose becomes discipline, fitness, confidence and sport.</p>
+        </div>
+        <figure class="photo-frame hero-photo">
+          <img src="Instagram_feed/just_dishkov/maxfightchampionship_1748802956_3645545884595259554_11419331590.jpg" alt="Nikolay Dishkov fight night">
+          <figcaption class="photo-caption">
+            <strong data-i18n="disciplinedPressure">Disciplined Pressure</strong>
+            <span data-i18n="bulgarianBoxing">Bulgarian professional boxing</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="stats">
+        <article class="card pad"><div class="stat-label" data-i18n="recordLabel">Professional Record</div><div class="stat-value" data-i18n="recordValue">Add BoxRec stats</div></article>
+        <article class="card pad"><div class="stat-label" data-i18n="countryLabel">Country</div><div class="stat-value" data-i18n="bulgaria">Bulgaria</div></article>
+        <article class="card pad"><div class="stat-label" data-i18n="divisionLabel">Division</div><div class="stat-value" data-i18n="divisionValue">Add weight class</div></article>
+        <article class="card pad"><div class="stat-label" data-i18n="nextFightLabel">Next Fight</div><div class="stat-value" data-i18n="comingSoon">Coming soon</div></article>
+        <article class="card pad"><div class="stat-label" data-i18n="styleLabel">Style</div><div class="stat-value" data-i18n="disciplinedPressure">Disciplined pressure</div></article>
+        <article class="card pad"><div class="stat-label" data-i18n="brandLabel">Brand</div><div class="stat-value">FightCode</div></article>
+      </div>
+    </section>
+
+    <section class="page shell section" id="page-training">
+      <div class="section-kicker" data-i18n="trainingKicker">Training</div>
+      <h1 class="section-title" data-i18n="trainingTitle">Train With Nikolay</h1>
+      <p class="section-desc" data-i18n="trainingDesc">Personal boxing sessions, group training, self-defence basics and youth programmes.</p>
+      <div class="grid-2" style="margin-top:38px">
+        <article class="card pad"><div class="icon-box">🏋</div><h3 data-i18n="oneToOne">1-to-1 Boxing</h3><p data-i18n="oneToOneDesc">Technique, footwork, defence, conditioning and confidence.</p><p class="price" style="margin-top:16px;color:var(--red-2)" data-i18n="oneToOnePrice">From €30/session</p><button class="btn" data-focus-form data-i18n="bookSession">Book Session</button></article>
+        <article class="card pad"><div class="icon-box">👥</div><h3 data-i18n="groupSessions">Group Sessions</h3><p data-i18n="groupDesc">Train with others and build the FightCode community.</p><p class="price" style="margin-top:16px;color:var(--red-2)" data-i18n="groupPrice">From €10/person</p><button class="btn" data-focus-form data-i18n="bookSession">Book Session</button></article>
+        <article class="card pad"><div class="icon-box">🛡</div><h3 data-i18n="selfDefence">Self-Defence Basics</h3><p data-i18n="selfDefenceDesc">Practical boxing fundamentals for confidence and control.</p><p class="price" style="margin-top:16px;color:var(--red-2)" data-i18n="customPricing">Custom pricing</p><button class="btn" data-focus-form data-i18n="bookSession">Book Session</button></article>
+        <article class="card pad"><div class="icon-box">★</div><h3 data-i18n="youthProgramme">Youth Programme</h3><p data-i18n="youthDesc">Discipline-based sessions against school and street violence.</p><p class="price" style="margin-top:16px;color:var(--red-2)" data-i18n="partnershipBasis">Partnership basis</p><button class="btn" data-focus-form data-i18n="bookSession">Book Session</button></article>
+      </div>
+      <form class="card pad" id="booking-form" style="margin-top:28px">
+        <h3 data-i18n="bookingEnquiry">Booking Enquiry</h3>
+        <div class="form-grid">
+          <input name="name" placeholder="Your name" data-placeholder="yourName" required>
+          <input name="contact" placeholder="Email or phone" data-placeholder="emailPhone" required>
+          <select name="session"><option data-i18n="oneToOne">1-to-1 Boxing</option><option data-i18n="groupSessionSingle">Group Session</option><option data-i18n="selfDefenceShort">Self-Defence</option><option data-i18n="youthProgramme">Youth Programme</option></select>
+          <input name="location" placeholder="Preferred city / gym" data-placeholder="preferredGym">
+          <textarea class="span-2" name="goal" placeholder="Tell us what you want to achieve" data-placeholder="goalPlaceholder"></textarea>
+        </div>
+        <button class="btn" type="submit" style="margin-top:16px" data-i18n="sendEnquiry">Send Enquiry</button>
+        <div class="notice" role="status"></div>
+      </form>
+    </section>
+
+    <section class="page shell section" id="page-community">
+      <article class="card mission pad">
+        <div>
+          <div class="eyebrow" data-i18n="missionEyebrow">★ The Mission</div>
+          <h1 class="section-title" data-i18n="missionTitle">Not Street Violence. Controlled Purpose.</h1>
+          <p class="lead" style="margin-top:24px" data-i18n="missionDesc">FightCode is a community for people who want to transform anger into discipline, fear into confidence, and violence into sport. The long-term vision is training, clothing, events, collaborations, and a future foundation against school and street violence.</p>
+        </div>
+        <div class="mission-code">
+          <h3 data-i18n="communityCode">Community Code</h3>
+          <ul class="code-list">
+            <li data-i18n="code1">Respect before ego.</li>
+            <li data-i18n="code2">Fight only in the ring or gym.</li>
+            <li data-i18n="code3">Protect people who cannot protect themselves.</li>
+            <li data-i18n="code4">Train with discipline, not hate.</li>
+          </ul>
+          <button class="btn" data-go="contact" style="margin-top:18px" data-i18n="joinMovement">Join the Movement</button>
+        </div>
+      </article>
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card pad"><h3 data-i18n="gymEvents">Gym Events</h3><p data-i18n="gymEventsDesc">Training days, sparring culture and community sessions.</p></article>
+        <article class="card pad"><h3 data-i18n="schoolTalks">School Talks</h3><p data-i18n="schoolTalksDesc">Discipline and anti-violence messaging for young people.</p></article>
+        <article class="card pad"><h3 data-i18n="futureFoundation">Future Foundation</h3><p data-i18n="futureFoundationDesc">A longer-term platform for mentoring, access and support.</p></article>
+      </div>
+    </section>
+
+    <section class="page shell section" id="page-media">
+      <div class="section-kicker" data-i18n="mediaKicker">Media</div>
+      <h1 class="section-title" data-i18n="mediaTitle">Fights, Training & Behind The Scenes</h1>
+      <p class="section-desc" data-i18n="mediaDesc">Fight highlights, interviews, training clips and photoshoot material.</p>
+      <div class="media-grid"></div>
+    </section>
+
+    <section class="page shell section" id="page-contact">
+      <div class="section-kicker" data-i18n="contactKicker">Contact</div>
+      <h1 class="section-title" data-i18n="contactTitle">Work With FightCode</h1>
+      <p class="section-desc" data-i18n="contactDesc">For merch collaborations, sponsorships, training bookings, media, fight enquiries and community projects.</p>
+      <div class="grid-2" style="margin-top:38px">
+        <article class="card pad">
+          <h3 data-i18n="enquiries">Enquiries</h3>
+          <p data-i18n-html="sponsorships"><strong>Sponsorships:</strong> brand partnerships and fight support.</p>
+          <p data-i18n-html="merchContact"><strong>Merch:</strong> clothing drops and collaborations.</p>
+          <p data-i18n-html="trainingContact"><strong>Training:</strong> private and group sessions.</p>
+          <p data-i18n-html="mediaContact"><strong>Media:</strong> interviews, features and fight content.</p>
+        </article>
+        <form class="card pad" id="contact-form">
+          <h3 data-i18n="sendMessage">Send Message</h3>
+          <div class="form-grid">
+            <input class="span-2" name="name" placeholder="Your name" data-placeholder="yourName" required>
+            <input class="span-2" type="email" name="email" placeholder="Email" data-placeholder="email" required>
+            <select class="span-2" name="subject"><option data-i18n="sponsorship">Sponsorship</option><option data-i18n="trainingKicker">Training</option><option data-i18n="merchCollab">Merch collaboration</option><option data-i18n="mediaKicker">Media</option><option data-i18n="other">Other</option></select>
+            <textarea class="span-2" name="message" placeholder="Message" data-placeholder="message" required></textarea>
+          </div>
+          <button class="btn" type="submit" style="margin-top:16px" data-i18n="sendMessageButton">Send Message ✉</button>
+          <div class="notice" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-row">
+      <button class="brand" data-go="home" aria-label="FightCode home">
+        <span class="mark"><img src="Instagram_feed/logo-landscape.jpg" alt="" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">FIGHTCODE</span><br>
+          <span class="brand-kicker">Violence with Purpose</span>
+        </span>
+      </button>
+      <div data-i18n="footerText">© FightCode. Clothing, training, media and community.</div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        shopNow: "Shop Now",
+        homeEyebrow: "🔥 Bulgarian professional boxing brand",
+        homeTitle: "Violence <br><span class=\"red\">With</span> Purpose",
+        homeLead: "FightCode is the brand and movement built around Nikolay Dishkov, turning aggression into discipline, self-defence into confidence, and street violence into controlled training inside the gym.",
+        shopDrop: "Shop the Drop 🛍",
+        storyCta: "Nikolay's Story ▶",
+        streetToGym: "Street to Gym",
+        heroCaption: "Nikolay Dishkov · FightCode",
+        merch: "Merch",
+        wearCode: "Wear the Code",
+        wearDesc: "Clothing for fighters, athletes, and people who believe strength should be controlled. First collection: black, silver, red, clean and aggressive.",
+        viewShop: "View Full Shop →",
+        boxerTitle: "Professional Boxer",
+        boxerDesc: "Build Nikolay's personal brand, fight profile and sponsor presence around real training and fight media.",
+        merchBrandTitle: "Merch Brand",
+        merchBrandDesc: "Sell FightCode clothes and limited drops with a visual identity made for gym and streetwear audiences.",
+        communityTitle: "Community Mission",
+        communityDesc: "Turn anger into discipline through boxing, mentoring, sessions, events and future youth programmes.",
+        shopKicker: "Shop",
+        shopTitle: "FightCode Merch",
+        shopDesc: "The first clothing collection for training, sparring days and daily wear.",
+        fighterKicker: "The Fighter",
+        nikolayName: "Nikolay Dishkov",
+        nikolayDesc: "Professional Bulgarian boxer and the face of FightCode.",
+        nikolayStory1: "Before professional boxing, Nikolay trained as a goalkeeper. Boxing began as self-defence after a school conflict, but it became a path of discipline, respect, and purpose.",
+        nikolayStory2: "The message is simple: violence without control destroys. Violence with purpose becomes discipline, fitness, confidence and sport.",
+        disciplinedPressure: "Disciplined pressure",
+        bulgarianBoxing: "Bulgarian professional boxing",
+        recordLabel: "Professional Record",
+        recordValue: "Add BoxRec stats",
+        countryLabel: "Country",
+        bulgaria: "Bulgaria",
+        divisionLabel: "Division",
+        divisionValue: "Add weight class",
+        nextFightLabel: "Next Fight",
+        comingSoon: "Coming soon",
+        styleLabel: "Style",
+        brandLabel: "Brand",
+        trainingKicker: "Training",
+        trainingTitle: "Train With Nikolay",
+        trainingDesc: "Personal boxing sessions, group training, self-defence basics and youth programmes.",
+        oneToOne: "1-to-1 Boxing",
+        oneToOneDesc: "Technique, footwork, defence, conditioning and confidence.",
+        oneToOnePrice: "From €30/session",
+        groupSessions: "Group Sessions",
+        groupSessionSingle: "Group Session",
+        groupDesc: "Train with others and build the FightCode community.",
+        groupPrice: "From €10/person",
+        selfDefence: "Self-Defence Basics",
+        selfDefenceShort: "Self-Defence",
+        selfDefenceDesc: "Practical boxing fundamentals for confidence and control.",
+        customPricing: "Custom pricing",
+        youthProgramme: "Youth Programme",
+        youthDesc: "Discipline-based sessions against school and street violence.",
+        partnershipBasis: "Partnership basis",
+        bookSession: "Book Session",
+        bookingEnquiry: "Booking Enquiry",
+        sendEnquiry: "Send Enquiry",
+        missionEyebrow: "★ The Mission",
+        missionTitle: "Not Street Violence. Controlled Purpose.",
+        missionDesc: "FightCode is a community for people who want to transform anger into discipline, fear into confidence, and violence into sport. The long-term vision is training, clothing, events, collaborations, and a future foundation against school and street violence.",
+        communityCode: "Community Code",
+        code1: "Respect before ego.",
+        code2: "Fight only in the ring or gym.",
+        code3: "Protect people who cannot protect themselves.",
+        code4: "Train with discipline, not hate.",
+        joinMovement: "Join the Movement",
+        gymEvents: "Gym Events",
+        gymEventsDesc: "Training days, sparring culture and community sessions.",
+        schoolTalks: "School Talks",
+        schoolTalksDesc: "Discipline and anti-violence messaging for young people.",
+        futureFoundation: "Future Foundation",
+        futureFoundationDesc: "A longer-term platform for mentoring, access and support.",
+        mediaKicker: "Media",
+        mediaTitle: "Fights, Training & Behind The Scenes",
+        mediaDesc: "Fight highlights, interviews, training clips and photoshoot material.",
+        contactKicker: "Contact",
+        contactTitle: "Work With FightCode",
+        contactDesc: "For merch collaborations, sponsorships, training bookings, media, fight enquiries and community projects.",
+        enquiries: "Enquiries",
+        sponsorships: "<strong>Sponsorships:</strong> brand partnerships and fight support.",
+        merchContact: "<strong>Merch:</strong> clothing drops and collaborations.",
+        trainingContact: "<strong>Training:</strong> private and group sessions.",
+        mediaContact: "<strong>Media:</strong> interviews, features and fight content.",
+        sendMessage: "Send Message",
+        sendMessageButton: "Send Message ✉",
+        sponsorship: "Sponsorship",
+        merchCollab: "Merch collaboration",
+        other: "Other",
+        footerText: "© FightCode. Clothing, training, media and community.",
+        productPreview: "Product Preview",
+        sizes: "Sizes",
+        addToCart: "Add to Cart",
+        view: "View",
+        add: "Add",
+        all: "All",
+        selectedMedia: "Selected fight, training and brand moments from the FightCode archive.",
+        formThanks: "Thanks. Your enquiry is ready to connect to email or a booking system.",
+        yourName: "Your name",
+        emailPhone: "Email or phone",
+        preferredGym: "Preferred city / gym",
+        goalPlaceholder: "Tell us what you want to achieve",
+        email: "Email",
+        message: "Message"
+      },
+      bg: {
+        shopNow: "Магазин",
+        homeEyebrow: "🔥 Български професионален бокс бранд",
+        homeTitle: "Насилие <br><span class=\"red\">Със</span> Смисъл",
+        homeLead: "FightCode е бранд и движение около Николай Дишков, което превръща агресията в дисциплина, самозащитата в увереност, а уличното насилие в контролирана тренировка в залата.",
+        shopDrop: "Виж колекцията 🛍",
+        storyCta: "Историята на Николай ▶",
+        streetToGym: "От улицата към залата",
+        heroCaption: "Николай Дишков · FightCode",
+        merch: "Мърч",
+        wearCode: "Носи кода",
+        wearDesc: "Облекло за бойци, спортисти и хора, които вярват, че силата трябва да бъде контролирана. Първа колекция: черно, сребристо, червено, чисто и агресивно.",
+        viewShop: "Виж магазина →",
+        boxerTitle: "Професионален боксьор",
+        boxerDesc: "Изграждане на личния бранд на Николай, бойния профил и спонсорско присъствие с реални тренировки и бойни кадри.",
+        merchBrandTitle: "Мърч бранд",
+        merchBrandDesc: "FightCode дрехи и лимитирани колекции с визуална идентичност за залата и улицата.",
+        communityTitle: "Общност и мисия",
+        communityDesc: "Превръщаме гнева в дисциплина чрез бокс, менторство, тренировки, събития и бъдещи младежки програми.",
+        shopKicker: "Магазин",
+        shopTitle: "FightCode Мърч",
+        shopDesc: "Първата колекция дрехи за тренировки, спаринг дни и ежедневие.",
+        fighterKicker: "Боецът",
+        nikolayName: "Николай Дишков",
+        nikolayDesc: "Професионален български боксьор и лице на FightCode.",
+        nikolayStory1: "Преди професионалния бокс Николай тренира като вратар. Боксът започва като самозащита след конфликт в училище, но се превръща в път на дисциплина, уважение и смисъл.",
+        nikolayStory2: "Посланието е просто: насилието без контрол разрушава. Насилието със смисъл се превръща в дисциплина, форма, увереност и спорт.",
+        disciplinedPressure: "Дисциплиниран натиск",
+        bulgarianBoxing: "Български професионален бокс",
+        recordLabel: "Професионален рекорд",
+        recordValue: "Добави BoxRec статистика",
+        countryLabel: "Държава",
+        bulgaria: "България",
+        divisionLabel: "Категория",
+        divisionValue: "Добави теглова категория",
+        nextFightLabel: "Следващ бой",
+        comingSoon: "Очаквайте скоро",
+        styleLabel: "Стил",
+        brandLabel: "Бранд",
+        trainingKicker: "Тренировки",
+        trainingTitle: "Тренирай с Николай",
+        trainingDesc: "Индивидуални боксови тренировки, групови занимания, основи на самозащита и младежки програми.",
+        oneToOne: "Индивидуален бокс",
+        oneToOneDesc: "Техника, движение, защита, кондиция и увереност.",
+        oneToOnePrice: "От €30/тренировка",
+        groupSessions: "Групови тренировки",
+        groupSessionSingle: "Групова тренировка",
+        groupDesc: "Тренирай с други хора и изграждай FightCode общността.",
+        groupPrice: "От €10/човек",
+        selfDefence: "Основи на самозащитата",
+        selfDefenceShort: "Самозащита",
+        selfDefenceDesc: "Практични боксови основи за увереност и контрол.",
+        customPricing: "Цена по запитване",
+        youthProgramme: "Младежка програма",
+        youthDesc: "Тренировки, базирани на дисциплина, срещу училищно и улично насилие.",
+        partnershipBasis: "На партньорска основа",
+        bookSession: "Запази тренировка",
+        bookingEnquiry: "Запитване за тренировка",
+        sendEnquiry: "Изпрати запитване",
+        missionEyebrow: "★ Мисията",
+        missionTitle: "Не улично насилие. Контролиран смисъл.",
+        missionDesc: "FightCode е общност за хора, които искат да превърнат гнева в дисциплина, страха в увереност, а насилието в спорт. Дългосрочната визия включва тренировки, облекло, събития, колаборации и бъдеща фондация срещу училищното и уличното насилие.",
+        communityCode: "Код на общността",
+        code1: "Уважение преди его.",
+        code2: "Бий се само на ринга или в залата.",
+        code3: "Защитавай хората, които не могат да се защитят.",
+        code4: "Тренирай с дисциплина, не с омраза.",
+        joinMovement: "Присъедини се",
+        gymEvents: "Събития в залата",
+        gymEventsDesc: "Тренировъчни дни, спаринг култура и общностни занимания.",
+        schoolTalks: "Училищни срещи",
+        schoolTalksDesc: "Послания за дисциплина и против насилието сред младите хора.",
+        futureFoundation: "Бъдеща фондация",
+        futureFoundationDesc: "По-дългосрочна платформа за менторство, достъп и подкрепа.",
+        mediaKicker: "Медия",
+        mediaTitle: "Боеве, тренировки и зад кадър",
+        mediaDesc: "Бойни хайлайти, интервюта, тренировъчни клипове и фотосесии.",
+        contactKicker: "Контакт",
+        contactTitle: "Работи с FightCode",
+        contactDesc: "За мърч колаборации, спонсорства, тренировки, медии, бойни запитвания и общностни проекти.",
+        enquiries: "Запитвания",
+        sponsorships: "<strong>Спонсорства:</strong> бранд партньорства и подкрепа за боеве.",
+        merchContact: "<strong>Мърч:</strong> колекции дрехи и колаборации.",
+        trainingContact: "<strong>Тренировки:</strong> индивидуални и групови занимания.",
+        mediaContact: "<strong>Медия:</strong> интервюта, публикации и бойно съдържание.",
+        sendMessage: "Изпрати съобщение",
+        sendMessageButton: "Изпрати съобщение ✉",
+        sponsorship: "Спонсорство",
+        merchCollab: "Мърч колаборация",
+        other: "Друго",
+        footerText: "© FightCode. Облекло, тренировки, медия и общност.",
+        productPreview: "Преглед на продукт",
+        sizes: "Размери",
+        addToCart: "Добави в количката",
+        view: "Виж",
+        add: "Добави",
+        all: "Всички",
+        selectedMedia: "Избрани бойни, тренировъчни и бранд моменти от архива на FightCode.",
+        formThanks: "Благодарим. Запитването е готово за свързване с имейл или система за резервации.",
+        yourName: "Вашето име",
+        emailPhone: "Имейл или телефон",
+        preferredGym: "Предпочитан град / зала",
+        goalPlaceholder: "Кажете ни какво искате да постигнете",
+        email: "Имейл",
+        message: "Съобщение"
+      }
+    };
+
+    const products = [
+      { id: "logo-tee", name: "FightCode Logo Tee", nameBg: "FightCode лого тениска", price: "€29", category: "T-Shirts", categoryBg: "Тениски", tag: "First Drop", tagBg: "Първа колекция", desc: "Heavy cotton black tee with a small front FightCode mark and a bold back print.", descBg: "Черна тениска от плътен памук с малък FightCode знак отпред и силен принт на гърба.", sizes: ["S", "M", "L", "XL", "XXL"], shape: "tee" },
+      { id: "purpose-hoodie", name: "Violence With Purpose Hoodie", nameBg: "Суичър Насилие със смисъл", price: "€59", category: "Hoodies", categoryBg: "Суичъри", tag: "Signature", tagBg: "Сигнатура", desc: "Premium black hoodie built around the message: violence belongs in the gym, not on the streets.", descBg: "Премиум черен суичър с посланието: мястото на насилието е в залата, не на улицата.", sizes: ["S", "M", "L", "XL", "XXL"], shape: "tee" },
+      { id: "discipline-tee", name: "Discipline Over Ego Tee", nameBg: "Тениска Дисциплина над его", price: "€32", category: "T-Shirts", categoryBg: "Тениски", tag: "Street to Gym", tagBg: "От улицата към залата", desc: "Clean training and streetwear tee with a disciplined fighter message.", descBg: "Чиста тренировъчна и streetwear тениска с послание за дисциплина.", sizes: ["S", "M", "L", "XL"], shape: "tee" },
+      { id: "cap", name: "FightCode Cap", nameBg: "FightCode шапка", price: "€24", category: "Accessories", categoryBg: "Аксесоари", tag: "Essential", tagBg: "Основен продукт", desc: "Black structured cap with silver FightCode embroidery style branding.", descBg: "Черна структурирана шапка със сребрист FightCode брандинг в стил бродерия.", sizes: ["One size"], sizesBg: ["Един размер"], shape: "cap" },
+      { id: "training-shorts", name: "FightCode Training Shorts", nameBg: "FightCode тренировъчни шорти", price: "€39", category: "Training Gear", categoryBg: "Тренировъчна екипировка", tag: "Gym Ready", tagBg: "Готов за залата", desc: "Lightweight training shorts for boxing, running, conditioning and sparring days.", descBg: "Леки тренировъчни шорти за бокс, бягане, кондиция и спаринг дни.", sizes: ["S", "M", "L", "XL"], shape: "shorts" },
+      { id: "signature-tee", name: "Nikolay Dishkov Signature Tee", nameBg: "Signature тениска Николай Дишков", price: "€35", category: "T-Shirts", categoryBg: "Тениски", tag: "Fighter Series", tagBg: "Серия Боец", desc: "Signature tee dedicated to Nikolay Dishkov and the FightCode movement.", descBg: "Signature тениска, посветена на Николай Дишков и движението FightCode.", sizes: ["S", "M", "L", "XL", "XXL"], shape: "tee" }
+    ];
+
+    const pages = [
+      { id: "home", label: "Home", labelBg: "Начало" },
+      { id: "shop", label: "Shop", labelBg: "Магазин" },
+      { id: "nikolay", label: "Nikolay", labelBg: "Николай" },
+      { id: "training", label: "Training", labelBg: "Тренировки" },
+      { id: "community", label: "Community", labelBg: "Общност" },
+      { id: "media", label: "Media", labelBg: "Медия" },
+      { id: "contact", label: "Contact", labelBg: "Контакт" }
+    ];
+
+    const media = [
+      { title: "Fight Highlights", titleBg: "Бойни хайлайти", src: "Instagram_feed/just_dishkov/maxfightchampionship_1748637092_3644154509471862930_11419331590.jpg", type: "img" },
+      { title: "Training Camp", titleBg: "Тренировъчен лагер", src: "Instagram_feed/just_dishkov/just_dishkov_1768140794_3807760040166443454_5055107208.mp4", type: "video" },
+      { title: "Behind The Scenes", titleBg: "Зад кадър", src: "Instagram_feed/just_dishkov/just_dishkov_1761508795_3752130186553598383_5055107208.jpg", type: "img" },
+      { title: "Interviews", titleBg: "Интервюта", src: "Instagram_feed/just_dishkov/maxfightchampionship_1740923447_3579447766917834652_11419331590.jpg", type: "img" },
+      { title: "Photoshoots", titleBg: "Фотосесии", src: "Instagram_feed/just_dishkov/silabg_1752951070_3680342781495583359_469369656.jpg", type: "img" },
+      { title: "Press", titleBg: "Преса", src: "Instagram_feed/just_dishkov/maxfightchampionship_1764449823_3776801317361036140_11419331590.jpg", type: "img" }
+    ];
+
+    let currentLang = "en";
+    let page = "home";
+    let category = "All";
+    let selected = products[0];
+
+    const text = key => translations[currentLang][key] || translations.en[key] || key;
+    const productText = (product, field) => currentLang === "bg" ? product[`${field}Bg`] || product[field] : product[field];
+
+    const nav = document.querySelector(".nav");
+    const mobileMenu = document.querySelector(".mobile-menu");
+    const toggle = document.querySelector(".menu-toggle");
+
+    function productArt(product) {
+      return `<div class="product-art"><div class="mockup ${product.shape}"><div class="mockup-mark"><img class="mockup-logo" src="Instagram_feed/logo-landscape.jpg" alt=""><span>${productText(product, "category")}</span></div></div></div>`;
+    }
+
+    function productCard(product) {
+      return `
+        <article class="card product-card">
+          ${productArt(product)}
+          <div class="product-body">
+            <div class="product-meta"><span class="tag">${productText(product, "tag")}</span><span class="price">${product.price}</span></div>
+            <h3>${productText(product, "name")}</h3>
+            <p>${productText(product, "desc")}</p>
+            <div class="product-actions">
+              <button class="btn light" data-view="${product.id}">${text("view")}</button>
+              <button class="btn secondary" data-cart="${product.id}">${text("add")}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderNav() {
+      const buttons = pages.map(p => `<button class="${page === p.id ? "active" : ""}" data-go="${p.id}">${currentLang === "bg" ? p.labelBg : p.label}</button>`).join("");
+      nav.innerHTML = buttons;
+      mobileMenu.innerHTML = buttons;
+    }
+
+    function renderProducts() {
+      document.querySelector(".featured-products").innerHTML = products.slice(0, 3).map(productCard).join("");
+      const categories = ["All", ...new Set(products.map(p => p.category))];
+      document.querySelector(".filters").innerHTML = categories.map(c => {
+        const label = c === "All" ? text("all") : productText(products.find(p => p.category === c), "category");
+        return `<button class="btn ${category === c ? "" : "secondary"}" data-category="${c}">${label}</button>`;
+      }).join("");
+      const filtered = category === "All" ? products : products.filter(p => p.category === category);
+      document.querySelector(".product-list").innerHTML = filtered.map(productCard).join("");
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const sizes = currentLang === "bg" && selected.sizesBg ? selected.sizesBg : selected.sizes;
+      document.querySelector(".product-preview").innerHTML = `
+        <div class="section-kicker">${text("productPreview")}</div>
+        ${productArt(selected)}
+        <h3 style="font-size:30px;margin-top:22px">${productText(selected, "name")}</h3>
+        <p class="price" style="font-size:26px;color:var(--red-2)">${selected.price}</p>
+        <p>${productText(selected, "desc")}</p>
+        <div style="margin-top:18px">
+          <div class="stat-label">${text("sizes")}</div>
+          <div class="sizes">${sizes.map(size => `<span class="size">${size}</span>`).join("")}</div>
+        </div>
+        <button class="btn light" data-cart="${selected.id}" style="width:100%;margin-top:22px">${text("addToCart")}</button>`;
+    }
+
+    function renderMedia() {
+      document.querySelector(".media-grid").innerHTML = media.map(item => `
+        <article class="card">
+          <div class="media-thumb">
+            ${item.type === "video" ? `<video src="${item.src}" muted playsinline preload="metadata"></video>` : `<img src="${item.src}" alt="${currentLang === "bg" ? item.titleBg : item.title}">`}
+          </div>
+          <div class="pad"><h3>${currentLang === "bg" ? item.titleBg : item.title}</h3><p>${text("selectedMedia")}</p></div>
+        </article>`).join("");
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang === "bg" ? "bg" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = text(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = text(el.dataset.i18nHtml);
+      });
+      document.querySelectorAll("[data-placeholder]").forEach(el => {
+        el.placeholder = text(el.dataset.placeholder);
+      });
+      document.querySelectorAll("[data-lang]").forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === currentLang);
+      });
+      renderNav();
+      renderProducts();
+      renderMedia();
+    }
+
+    function go(id) {
+      page = id;
+      document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `page-${id}`));
+      mobileMenu.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      renderNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", event => {
+      const goButton = event.target.closest("[data-go]");
+      if (goButton) go(goButton.dataset.go);
+
+      const categoryButton = event.target.closest("[data-category]");
+      if (categoryButton) {
+        category = categoryButton.dataset.category;
+        renderProducts();
+      }
+
+      const viewButton = event.target.closest("[data-view]");
+      if (viewButton) {
+        selected = products.find(p => p.id === viewButton.dataset.view) || selected;
+        if (page !== "shop") go("shop");
+        renderPreview();
+      }
+
+      const cartButton = event.target.closest("[data-cart]");
+      if (cartButton) {
+        selected = products.find(p => p.id === cartButton.dataset.cart) || selected;
+        if (page !== "shop") go("shop");
+        renderPreview();
+        const preview = document.querySelector(".product-preview");
+        preview.animate([{ outline: "1px solid rgba(220,38,38,0)" }, { outline: "1px solid rgba(220,38,38,.8)" }, { outline: "1px solid rgba(220,38,38,0)" }], { duration: 850 });
+      }
+
+      if (event.target.closest("[data-focus-form]")) {
+        document.querySelector("#booking-form").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const langButton = event.target.closest("[data-lang]");
+      if (langButton) {
+        currentLang = langButton.dataset.lang;
+        applyLanguage();
+      }
+    });
+
+    toggle.addEventListener("click", () => {
+      const open = !mobileMenu.classList.contains("open");
+      mobileMenu.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "×" : "☰";
+    });
+
+    document.querySelectorAll("form").forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        form.querySelector(".notice").textContent = text("formThanks");
+        form.reset();
+      });
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
